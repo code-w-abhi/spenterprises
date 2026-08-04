@@ -31,12 +31,18 @@ export type ProductRow = {
   description: string;
   image_url: string;
   image_alt: string;
+  /** Neon NUMERIC may arrive as string */
+  price: number | string | null;
   sort_order: number;
   is_published: boolean;
   created_at: string;
   updated_at: string;
   category_title?: string;
   category_slug?: string;
+};
+
+export type CategoryWithStartingPrice = CategoryRow & {
+  starting_price: number | string | null;
 };
 
 export type InquiryRow = {

@@ -43,12 +43,12 @@ export default function Hero() {
         </div>
 
         <div className="relative flex w-full items-center justify-center overflow-hidden py-2 sm:overflow-visible sm:py-4">
-          <p
+          {/* <p
             aria-hidden="true"
             className="animate-watermark pointer-events-none absolute left-1/2 top-1/2 select-none whitespace-nowrap font-serif text-[clamp(3.5rem,22vw,13rem)] font-normal italic leading-none text-watermark"
           >
             EST. 2002
-          </p>
+          </p> */}
           <AnimatedTitle />
         </div>
 

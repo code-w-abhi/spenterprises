@@ -14,7 +14,7 @@ export async function listPublishedProducts(categorySlug?: string | null) {
       WHERE p.is_published = TRUE
         AND c.is_published = TRUE
         AND c.slug = ${categorySlug}
-      ORDER BY p.sort_order ASC, p.title ASC
+      ORDER BY p.price ASC NULLS LAST, p.sort_order ASC, p.title ASC
     `) as ProductRow[];
   }
 
@@ -27,7 +27,7 @@ export async function listPublishedProducts(categorySlug?: string | null) {
     INNER JOIN categories c ON c.id = p.category_id
     WHERE p.is_published = TRUE
       AND c.is_published = TRUE
-    ORDER BY c.sort_order ASC, p.sort_order ASC, p.title ASC
+    ORDER BY p.price ASC NULLS LAST, c.sort_order ASC, p.sort_order ASC, p.title ASC
   `) as ProductRow[];
 }
 
@@ -67,6 +67,7 @@ export type ProductInput = {
   description: string;
   image_url: string;
   image_alt: string;
+  price: number | null;
   sort_order: number;
   is_published: boolean;
 };
@@ -75,7 +76,7 @@ export async function createProduct(input: ProductInput) {
   const sql = getSql();
   const rows = (await sql`
     INSERT INTO products (
-      category_id, title, slug, meta, description, image_url, image_alt, sort_order, is_published
+      category_id, title, slug, meta, description, image_url, image_alt, price, sort_order, is_published
     ) VALUES (
       ${input.category_id},
       ${input.title},
@@ -84,6 +85,7 @@ export async function createProduct(input: ProductInput) {
       ${input.description},
       ${input.image_url},
       ${input.image_alt},
+      ${input.price},
       ${input.sort_order},
       ${input.is_published}
     )
@@ -103,6 +105,7 @@ export async function updateProduct(id: string, input: ProductInput) {
       description = ${input.description},
       image_url = ${input.image_url},
       image_alt = ${input.image_alt},
+      price = ${input.price},
       sort_order = ${input.sort_order},
       is_published = ${input.is_published},
       updated_at = NOW()

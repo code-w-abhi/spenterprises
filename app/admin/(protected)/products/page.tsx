@@ -6,6 +6,7 @@ import {
 import { listAllCategories } from "@/lib/queries/categories";
 import { getProductById, listAllProducts } from "@/lib/queries/products";
 import SafeImage from "@/components/SafeImage";
+import { formatINR, parsePrice } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -112,6 +113,25 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
           />
         </label>
 
+        <label className="flex flex-col gap-1.5">
+          <span className="font-sans text-[10px] uppercase tracking-[0.16em] text-brown-muted">
+            Price (₹)
+          </span>
+          <input
+            name="price"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="e.g. 120"
+            defaultValue={
+              parsePrice(editing?.price) !== null
+                ? String(parsePrice(editing?.price))
+                : ""
+            }
+            className="border border-hairline px-3 py-2 font-sans text-sm outline-none focus:border-brown"
+          />
+        </label>
+
         <label className="flex flex-col gap-1.5 sm:col-span-2">
           <span className="font-sans text-[10px] uppercase tracking-[0.16em] text-brown-muted">
             Meta
@@ -183,6 +203,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
               <th className="px-4 py-3 font-medium">Preview</th>
               <th className="px-4 py-3 font-medium">Title</th>
               <th className="px-4 py-3 font-medium">Category</th>
+              <th className="px-4 py-3 font-medium">Price</th>
               <th className="px-4 py-3 font-medium">Status</th>
               <th className="px-4 py-3 font-medium">Actions</th>
             </tr>
@@ -203,6 +224,9 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
                 <td className="px-4 py-3">{product.title}</td>
                 <td className="px-4 py-3 text-brown-muted">
                   {product.category_title}
+                </td>
+                <td className="px-4 py-3 text-brown-muted">
+                  {formatINR(product.price) ?? "—"}
                 </td>
                 <td className="px-4 py-3">
                   {product.is_published ? "Published" : "Draft"}
@@ -231,7 +255,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
             {products.length === 0 && (
               <tr>
                 <td
-                  colSpan={5}
+                  colSpan={6}
                   className="px-4 py-8 text-center text-brown-muted"
                 >
                   No products yet. Add one above or run sql/seed.sql in Neon.

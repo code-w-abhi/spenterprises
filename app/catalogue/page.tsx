@@ -8,14 +8,14 @@ import { listPublishedProducts } from "@/lib/queries/products";
 import { absoluteUrl, siteConfig } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Full Catalogue",
+  title: "Product Range",
   description:
     "Browse the S.P. Enterprises catalogue — hang tags, woven labels, printed labels, heat transfer, stickers, and custom branding solutions.",
   alternates: {
     canonical: "/catalogue",
   },
   openGraph: {
-    title: `Full Catalogue | ${siteConfig.name}`,
+    title: `Product Range | ${siteConfig.name}`,
     description:
       "Explore hang tags, woven labels, printed labels, heat transfer, and more branding solutions from S.P. Enterprises.",
     url: absoluteUrl("/catalogue"),
@@ -48,7 +48,7 @@ export default async function CataloguePage({
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `Full Catalogue | ${siteConfig.name}`,
+    name: `Product Range | ${siteConfig.name}`,
     description:
       "Explore hang tags, woven labels, printed labels, heat transfer, and more branding solutions from S.P. Enterprises.",
     url: absoluteUrl("/catalogue"),
@@ -91,6 +91,7 @@ export default async function CataloguePage({
           description: product.description,
           image_url: product.image_url,
           image_alt: product.image_alt,
+          price: product.price,
           category_slug: product.category_slug,
           category_title: product.category_title,
         }))}

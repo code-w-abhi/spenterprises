@@ -1,4 +1,4 @@
-import { getSql, type CategoryRow } from "@/lib/db";
+import { getSql, type CategoryRow, type CategoryWithStartingPrice } from "@/lib/db";
 
 export async function listPublishedCategories(): Promise<CategoryRow[]> {
   const sql = getSql();
@@ -8,6 +8,26 @@ export async function listPublishedCategories(): Promise<CategoryRow[]> {
     WHERE is_published = TRUE
     ORDER BY sort_order ASC, title ASC
   `) as CategoryRow[];
+}
+
+export async function listPublishedCategoriesWithStartingPrice(): Promise<
+  CategoryWithStartingPrice[]
+> {
+  const sql = getSql();
+  return (await sql`
+    SELECT
+      c.*,
+      (
+        SELECT MIN(p.price)
+        FROM products p
+        WHERE p.category_id = c.id
+          AND p.is_published = TRUE
+          AND p.price IS NOT NULL
+      ) AS starting_price
+    FROM categories c
+    WHERE c.is_published = TRUE
+    ORDER BY c.sort_order ASC, c.title ASC
+  `) as CategoryWithStartingPrice[];
 }
 
 export async function listAllCategories(): Promise<CategoryRow[]> {

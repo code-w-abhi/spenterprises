@@ -20,7 +20,7 @@ import {
   deleteInquiry,
   updateInquiryStatus,
 } from "@/lib/queries/inquiries";
-import { slugify, toBool, toInt } from "@/lib/utils";
+import { slugify, toBool, toInt, toPrice } from "@/lib/utils";
 import type { InquiryStatus } from "@/lib/db";
 
 export async function loginAction(formData: FormData) {
@@ -91,6 +91,7 @@ export async function upsertProductAction(formData: FormData) {
     description: String(formData.get("description") ?? "").trim(),
     image_url: String(formData.get("image_url") ?? "").trim(),
     image_alt: String(formData.get("image_alt") ?? "").trim(),
+    price: toPrice(formData.get("price")),
     sort_order: toInt(formData.get("sort_order"), 0),
     is_published: toBool(formData.get("is_published")),
   };
