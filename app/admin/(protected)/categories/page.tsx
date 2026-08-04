@@ -83,7 +83,7 @@ export default async function AdminCategoriesPage({ searchParams }: PageProps) {
           </span>
           <input
             name="variants_label"
-            placeholder="8 Variants"
+            // placeholder="8 Variants"
             defaultValue={editing?.variants_label ?? ""}
             className="border border-hairline px-3 py-2 font-sans text-sm outline-none focus:border-brown"
           />

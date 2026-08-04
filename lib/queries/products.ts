@@ -14,7 +14,7 @@ export async function listPublishedProducts(categorySlug?: string | null) {
       WHERE p.is_published = TRUE
         AND c.is_published = TRUE
         AND c.slug = ${categorySlug}
-      ORDER BY p.price ASC NULLS LAST, p.sort_order ASC, p.title ASC
+      ORDER BY p.sort_order ASC, p.title ASC
     `) as ProductRow[];
   }
 
@@ -27,7 +27,7 @@ export async function listPublishedProducts(categorySlug?: string | null) {
     INNER JOIN categories c ON c.id = p.category_id
     WHERE p.is_published = TRUE
       AND c.is_published = TRUE
-    ORDER BY p.price ASC NULLS LAST, c.sort_order ASC, p.sort_order ASC, p.title ASC
+    ORDER BY c.sort_order ASC, p.sort_order ASC, p.title ASC
   `) as ProductRow[];
 }
 

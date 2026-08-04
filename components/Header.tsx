@@ -42,7 +42,7 @@ export default function Header({ variant = "overlay" }: HeaderProps) {
             className="h-9 w-9 rounded-sm sm:h-10 sm:w-10"
             priority
           />
-          <span className="font-sans text-base font-medium tracking-wide text-brown sm:text-lg md:text-xl">
+          <span className="font-display text-lg font-normal tracking-wide text-brown sm:text-xl md:text-2xl">
             S.P. Enterprises
           </span>
         </Link>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { absoluteUrl, siteConfig } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -15,6 +16,15 @@ const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
+});
+
+const leukensKursiv = localFont({
+  src: "./fonts/LeukensKursiv.ttf",
+  variable: "--font-leukens",
+  display: "swap",
+  weight: "400",
+  style: "italic",
+  fallback: ["Georgia", "serif"],
 });
 
 export const metadata: Metadata = {
@@ -143,7 +153,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${poppins.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${poppins.variable} ${leukensKursiv.variable} h-full antialiased`}
     >
       <body className={`${poppins.className} min-h-full flex flex-col bg-cream text-brown`}>
         <JsonLd data={[organizationSchema, websiteSchema, localBusinessSchema]} />

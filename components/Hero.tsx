@@ -1,12 +1,10 @@
-import VerticalRail from "./VerticalRail";
-
 const TITLE = "S.P. Enterprises";
 
 function AnimatedTitle() {
   return (
     <h1
       aria-label={TITLE}
-      className="relative max-w-full px-1 font-serif text-[clamp(2.25rem,10vw,6.5rem)] font-medium italic leading-[1.05] tracking-tight text-brown"
+      className="relative max-w-full px-1 font-display text-[clamp(2rem,8vw,4.5rem)] font-normal leading-[1.05] tracking-tight text-brown"
     >
       {TITLE.split("").map((char, i) => (
         <span
@@ -26,12 +24,10 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 pb-24 pt-28 sm:px-6 sm:pb-20 sm:pt-24"
+      className="relative flex flex-col items-center overflow-hidden px-4 pb-6 pt-28 sm:px-6 sm:pb-8 sm:pt-32"
     >
-      <VerticalRail />
-
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center">
-        <div className="animate-fade-up mb-5 flex flex-col items-center gap-3 sm:mb-8 sm:gap-4">
+        <div className="animate-fade-up mb-4 flex flex-col items-center gap-3 sm:mb-5 sm:gap-3.5">
           <p className="animate-text-rise max-w-[17rem] font-sans text-[10px] font-medium uppercase leading-relaxed tracking-[0.22em] text-brown-muted sm:max-w-none sm:text-xs sm:tracking-[0.32em]">
             Providing Branding Solutions Since 2002
           </p>
@@ -42,42 +38,14 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative flex w-full items-center justify-center overflow-hidden py-2 sm:overflow-visible sm:py-4">
-          {/* <p
-            aria-hidden="true"
-            className="animate-watermark pointer-events-none absolute left-1/2 top-1/2 select-none whitespace-nowrap font-serif text-[clamp(3.5rem,22vw,13rem)] font-normal italic leading-none text-watermark"
-          >
-            EST. 2002
-          </p> */}
+        <div className="relative flex w-full items-center justify-center overflow-hidden py-1 sm:overflow-visible">
           <AnimatedTitle />
         </div>
 
-        <p className="animate-text-rise delay-3 mt-4 max-w-sm px-2 font-serif text-base italic leading-relaxed text-brown/80 sm:mt-5 sm:max-w-2xl sm:text-xl md:text-2xl">
+        <p className="animate-text-rise delay-3 mt-3 max-w-sm px-2 font-serif text-base italic leading-relaxed text-brown/80 sm:mt-4 sm:max-w-2xl sm:text-lg md:text-xl">
           Effective Packaging Signifies Quality Products
         </p>
-
-        <div className="animate-fade-up delay-4 mt-8 flex w-full max-w-[16rem] flex-col items-stretch gap-3 sm:mt-10 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
-          <a
-            href="/catalogue"
-            className="bg-brown px-6 py-3.5 text-center font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-cream transition-opacity hover:opacity-85 sm:min-w-[12.5rem] sm:px-8 sm:py-4 sm:text-xs sm:tracking-[0.22em]"
-          >
-            View Catalogue
-          </a>
-          <a
-            href="#contact"
-            className="border border-brown px-6 py-3.5 text-center font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-brown transition-colors hover:bg-brown hover:text-cream sm:min-w-[12.5rem] sm:px-8 sm:py-4 sm:text-xs sm:tracking-[0.22em]"
-          >
-            Request Pricing
-          </a>
-        </div>
       </div>
-
-      <a
-        href="#catalogue"
-        className="animate-float absolute bottom-5 left-1/2 z-10 -translate-x-1/2 font-sans text-[10px] font-medium uppercase tracking-[0.35em] text-brown-muted transition-opacity hover:opacity-70 sm:bottom-8 sm:text-xs"
-      >
-        Scroll
-      </a>
     </section>
   );
 }

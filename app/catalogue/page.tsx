@@ -91,7 +91,6 @@ export default async function CataloguePage({
           description: product.description,
           image_url: product.image_url,
           image_alt: product.image_alt,
-          price: product.price,
           category_slug: product.category_slug,
           category_title: product.category_title,
         }))}

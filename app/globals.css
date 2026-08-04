@@ -22,6 +22,7 @@
   --color-hairline: var(--hairline);
   --font-sans: var(--font-poppins), Poppins, ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-cormorant), "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-display: var(--font-leukens), Georgia, ui-serif, serif;
 }
 
 html {

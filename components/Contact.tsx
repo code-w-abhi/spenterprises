@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import Reveal from "./Reveal";
 import { submitInquiry, type ContactState } from "@/app/actions/contact";
 
-const CONTACT_EMAIL = "lucrative.spe@gmail.com";
+const CONTACT_EMAIL = "spenterprises575@gmail.com";
 const CONTACT_PHONE = "+91-70095 21005";
 const INSTAGRAM = "@spenterprises2002";
 const ADDRESS =
@@ -233,9 +233,9 @@ export default function Contact() {
 
         <div className="relative flex min-w-0 flex-col justify-center border-t border-white/10 pt-10 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0 xl:pl-20">
           <Reveal delay={180} className="mb-8 sm:mb-10">
-            <p className="font-serif text-4xl tracking-wide text-white/90 sm:text-6xl">
+            {/* <p className="font-serif text-4xl tracking-wide text-white/90 sm:text-6xl">
               SPE
-            </p>
+            </p> */}
             <p className="mt-1 font-serif text-lg italic text-white sm:text-2xl">
               S.P. Enterprises
             </p>
