@@ -3,10 +3,10 @@
 import { useActionState } from "react";
 import Reveal from "./Reveal";
 import { submitInquiry, type ContactState } from "@/app/actions/contact";
+import { siteConfig } from "@/lib/seo";
 
 const CONTACT_EMAIL = "spenterprises575@gmail.com";
 const CONTACT_PHONE = "+91-70095 21005";
-const INSTAGRAM = "@spenterprises2002";
 const ADDRESS =
   "B-32/2, Banda Bahadur Nagar, Street No 8, Bahadurke Road, Ludhiana 141008";
 
@@ -69,6 +69,54 @@ function InstagramIcon() {
         d="M12 16.1a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2Z"
       />
       <circle cx="17.1" cy="6.9" r="0.7" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function LinkedInIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M6.75 3.75h10.5A3 3 0 0 1 20.25 6.75v10.5a3 3 0 0 1-3 3H6.75a3 3 0 0 1-3-3V6.75a3 3 0 0 1 3-3Z"
+      />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M8.25 10.5V16.5M8.25 7.875h.008v.008H8.25V7.875ZM11.25 16.5v-3.75a1.5 1.5 0 0 1 3 0V16.5"
+      />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M12 20.25v-8.25m0 0V8.25A2.25 2.25 0 0 1 14.25 6h1.5M12 12h3.75"
+      />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M6.75 3.75h10.5A3 3 0 0 1 20.25 6.75v10.5a3 3 0 0 1-3 3H6.75a3 3 0 0 1-3-3V6.75a3 3 0 0 1 3-3Z"
+      />
     </svg>
   );
 }
@@ -265,18 +313,40 @@ export default function Contact() {
             </Reveal>
             <Reveal as="li" delay={400}>
               <a
-                href="https://instagram.com/spenterprises2002"
+                href={siteConfig.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex max-w-full items-start gap-3 transition-opacity hover:opacity-80"
               >
                 <InstagramIcon />
-                <span className="break-words">{INSTAGRAM}</span>
+                <span className="break-words">{siteConfig.instagramHandle}</span>
+              </a>
+            </Reveal>
+            <Reveal as="li" delay={430}>
+              <a
+                href={siteConfig.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex max-w-full items-start gap-3 transition-opacity hover:opacity-80"
+              >
+                <LinkedInIcon />
+                <span className="break-words">LinkedIn</span>
+              </a>
+            </Reveal>
+            <Reveal as="li" delay={460}>
+              <a
+                href={siteConfig.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex max-w-full items-start gap-3 transition-opacity hover:opacity-80"
+              >
+                <FacebookIcon />
+                <span className="break-words">Facebook</span>
               </a>
             </Reveal>
             <Reveal
               as="li"
-              delay={460}
+              delay={490}
               className="inline-flex max-w-full items-start gap-3"
             >
               <LocationIcon />

@@ -12,8 +12,10 @@ export const siteConfig = {
   email: "lucrative.spe@gmail.com",
   phone: "+91-70095-21005",
   phoneHref: "+917009521005",
-  instagram: "https://instagram.com/spenterprises2002",
+  instagram: "https://www.instagram.com/spenterprises2002",
   instagramHandle: "@spenterprises2002",
+  linkedin: "https://www.linkedin.com/company/s-p-enterprisescompany/",
+  facebook: "https://www.facebook.com/profile.php?id=61565851692151",
   address: {
     street: "B-32/2, Banda Bahadur Nagar, Street No 8, Bahadurke Road",
     city: "Ludhiana",

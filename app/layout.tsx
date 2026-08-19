@@ -89,7 +89,7 @@ const organizationSchema = {
   foundingDate: String(siteConfig.foundedYear),
   email: siteConfig.email,
   telephone: siteConfig.phone,
-  sameAs: [siteConfig.instagram],
+  sameAs: [siteConfig.instagram, siteConfig.linkedin, siteConfig.facebook],
   address: {
     "@type": "PostalAddress",
     streetAddress: siteConfig.address.street,
@@ -142,7 +142,7 @@ const localBusinessSchema = {
   },
   foundingDate: String(siteConfig.foundedYear),
   description: siteConfig.description,
-  sameAs: [siteConfig.instagram],
+  sameAs: [siteConfig.instagram, siteConfig.linkedin, siteConfig.facebook],
 };
 
 export default function RootLayout({
