@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import {
   clearAdminSession,
@@ -22,6 +23,23 @@ import {
 } from "@/lib/queries/inquiries";
 import { slugify, toBool, toInt, toPrice } from "@/lib/utils";
 import type { InquiryStatus } from "@/lib/db";
+
+function revalidatePublicCatalogue() {
+  revalidatePath("/");
+  revalidatePath("/catalogue");
+  revalidatePath("/admin");
+  revalidatePath("/admin/products");
+  revalidatePath("/admin/categories");
+}
+
+function isUniqueViolation(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    (error as { code?: string }).code === "23505"
+  );
+}
 
 export async function loginAction(formData: FormData) {
   const password = String(formData.get("password") ?? "");
@@ -61,18 +79,32 @@ export async function upsertCategoryAction(formData: FormData) {
     redirect("/admin/categories?error=missing");
   }
 
-  if (id) {
-    await updateCategory(id, input);
-  } else {
-    await createCategory(input);
+  try {
+    if (id) {
+      await updateCategory(id, input);
+    } else {
+      await createCategory(input);
+    }
+  } catch (error) {
+    console.error("Failed to save category", error);
+    redirect(
+      `/admin/categories?error=${isUniqueViolation(error) ? "slug" : "save"}`,
+    );
   }
 
+  revalidatePublicCatalogue();
   redirect("/admin/categories");
 }
 
 export async function deleteCategoryAction(formData: FormData) {
   const id = String(formData.get("id") ?? "");
-  if (id) await deleteCategory(id);
+  try {
+    if (id) await deleteCategory(id);
+  } catch (error) {
+    console.error("Failed to delete category", error);
+    redirect("/admin/categories?error=save");
+  }
+  revalidatePublicCatalogue();
   redirect("/admin/categories");
 }
 
@@ -100,18 +132,32 @@ export async function upsertProductAction(formData: FormData) {
     redirect("/admin/products?error=missing");
   }
 
-  if (id) {
-    await updateProduct(id, input);
-  } else {
-    await createProduct(input);
+  try {
+    if (id) {
+      await updateProduct(id, input);
+    } else {
+      await createProduct(input);
+    }
+  } catch (error) {
+    console.error("Failed to save product", error);
+    const editQuery = id ? `&edit=${encodeURIComponent(id)}` : "";
+    const code = isUniqueViolation(error) ? "slug" : "save";
+    redirect(`/admin/products?error=${code}${editQuery}`);
   }
 
+  revalidatePublicCatalogue();
   redirect("/admin/products");
 }
 
 export async function deleteProductAction(formData: FormData) {
   const id = String(formData.get("id") ?? "");
-  if (id) await deleteProduct(id);
+  try {
+    if (id) await deleteProduct(id);
+  } catch (error) {
+    console.error("Failed to delete product", error);
+    redirect("/admin/products?error=save");
+  }
+  revalidatePublicCatalogue();
   redirect("/admin/products");
 }
 

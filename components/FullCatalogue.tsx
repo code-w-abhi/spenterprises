@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { formatINR, parsePrice } from "@/lib/utils";
 import Reveal from "./Reveal";
 import SafeImage from "./SafeImage";
 
@@ -18,6 +19,7 @@ export type CatalogueProduct = {
   description: string;
   image_url: string;
   image_alt: string;
+  price: number | string | null;
   category_slug?: string;
   category_title?: string;
 };
@@ -43,8 +45,19 @@ export default function FullCatalogue({
   );
 
   const filtered = useMemo(() => {
-    if (active === "all") return products;
-    return products.filter((item) => item.category_slug === active);
+    const list =
+      active === "all"
+        ? products
+        : products.filter((item) => item.category_slug === active);
+
+    return [...list].sort((a, b) => {
+      const priceA = parsePrice(a.price);
+      const priceB = parsePrice(b.price);
+      if (priceA === null && priceB === null) return 0;
+      if (priceA === null) return 1;
+      if (priceB === null) return -1;
+      return priceA - priceB;
+    });
   }, [active, products]);
 
   function selectCategory(slug: string) {
@@ -95,40 +108,47 @@ export default function FullCatalogue({
         </Reveal>
 
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
-          {filtered.map((item, index) => (
-            <Reveal
-              key={item.id}
-              as="article"
-              delay={Math.min(index * 80, 320)}
-              className="group flex min-w-0 flex-col"
-            >
-              <div className="relative mb-5 aspect-[4/3] overflow-hidden bg-brown/5">
-                <SafeImage
-                  src={item.image_url}
-                  alt={item.image_alt || item.title}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-              </div>
-              <p className="mb-2 font-sans text-[10px] font-medium uppercase leading-relaxed tracking-[0.16em] text-brown-muted sm:text-[11px] sm:tracking-[0.2em]">
-                {item.meta}
-              </p>
-              <h2 className="mb-3 font-serif text-xl font-medium text-brown sm:text-[1.65rem]">
-                {item.title}
-              </h2>
-              <p className="mb-5 flex-1 font-sans text-sm leading-relaxed text-brown-muted sm:text-[15px]">
-                {item.description}
-              </p>
-              <Link
-                href="/#contact"
-                className="inline-flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-brown transition-opacity hover:opacity-70 sm:text-xs"
+          {filtered.map((item, index) => {
+            const priceLabel = formatINR(item.price);
+
+            return (
+              <Reveal
+                key={item.id}
+                as="article"
+                delay={Math.min(index * 80, 320)}
+                className="group flex min-w-0 flex-col"
               >
-                Quick Inquiry
-                <span aria-hidden="true">→</span>
-              </Link>
-            </Reveal>
-          ))}
+                <div className="relative mb-5 aspect-[4/3] overflow-hidden bg-brown/5">
+                  <SafeImage
+                    src={item.image_url}
+                    alt={item.image_alt || item.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <p className="mb-2 font-sans text-[10px] font-medium uppercase leading-relaxed tracking-[0.16em] text-brown-muted sm:text-[11px] sm:tracking-[0.2em]">
+                  {item.meta}
+                </p>
+                <h2 className="mb-2 font-serif text-xl font-medium text-brown sm:text-[1.65rem]">
+                  {item.title}
+                </h2>
+                <p className="mb-3 font-sans text-sm font-medium text-gold sm:text-[15px]">
+                  {priceLabel ?? "Inquire for pricing"}
+                </p>
+                <p className="mb-5 flex-1 font-sans text-sm leading-relaxed text-brown-muted sm:text-[15px]">
+                  {item.description}
+                </p>
+                <Link
+                  href="/#contact"
+                  className="inline-flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-brown transition-opacity hover:opacity-70 sm:text-xs"
+                >
+                  Quick Inquiry
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </Reveal>
+            );
+          })}
         </div>
 
         {filtered.length === 0 && (

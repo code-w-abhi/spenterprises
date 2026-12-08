@@ -38,9 +38,21 @@ export default async function AdminCategoriesPage({ searchParams }: PageProps) {
         )}
       </div>
 
-      {params.error && (
+      {params.error === "missing" && (
         <p className="font-sans text-sm text-red-700">
           Title is required. Please fill the form and try again.
+        </p>
+      )}
+      {params.error === "slug" && (
+        <p className="font-sans text-sm text-red-700">
+          That slug is already used by another category. Change the slug (or
+          title) and try again.
+        </p>
+      )}
+      {params.error === "save" && (
+        <p className="font-sans text-sm text-red-700">
+          Could not save the category. Check the database connection and try
+          again.
         </p>
       )}
 

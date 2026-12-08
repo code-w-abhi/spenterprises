@@ -16,13 +16,22 @@ type PageProps = {
 
 export default async function AdminProductsPage({ searchParams }: PageProps) {
   const params = await searchParams;
+  let productsLoadFailed = false;
+  let categoriesLoadFailed = false;
   const [products, categories] = await Promise.all([
-    listAllProducts().catch(() => []),
-    listAllCategories().catch(() => []),
+    listAllProducts().catch(() => {
+      productsLoadFailed = true;
+      return [];
+    }),
+    listAllCategories().catch(() => {
+      categoriesLoadFailed = true;
+      return [];
+    }),
   ]);
   const editing = params.edit
     ? await getProductById(params.edit).catch(() => null)
     : null;
+  const dbUnavailable = productsLoadFailed || categoriesLoadFailed;
 
   return (
     <div className="space-y-10">
@@ -43,9 +52,29 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
         )}
       </div>
 
-      {params.error && (
+      {dbUnavailable && (
+        <p className="font-sans text-sm text-red-700">
+          Cannot reach the database right now (DNS/network). Product changes
+          will not save until Neon hostnames resolve — set Wi‑Fi DNS to
+          1.1.1.1 or 8.8.8.8, then refresh.
+        </p>
+      )}
+
+      {params.error === "missing" && (
         <p className="font-sans text-sm text-red-700">
           Title and category are required.
+        </p>
+      )}
+      {params.error === "slug" && (
+        <p className="font-sans text-sm text-red-700">
+          That slug is already used by another product. Change the slug (or
+          title) and try again.
+        </p>
+      )}
+      {params.error === "save" && (
+        <p className="font-sans text-sm text-red-700">
+          Could not save the product. Check the database connection and try
+          again.
         </p>
       )}
 

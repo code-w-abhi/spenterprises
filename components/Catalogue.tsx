@@ -1,13 +1,16 @@
 import Link from "next/link";
-import { listPublishedCategories } from "@/lib/queries/categories";
+import { listPublishedCategoriesWithStartingPrice } from "@/lib/queries/categories";
+import { formatINR } from "@/lib/utils";
 import Reveal from "./Reveal";
 import SafeImage from "./SafeImage";
 
 export default async function Catalogue() {
-  let categories: Awaited<ReturnType<typeof listPublishedCategories>> = [];
+  let categories: Awaited<
+    ReturnType<typeof listPublishedCategoriesWithStartingPrice>
+  > = [];
 
   try {
-    categories = await listPublishedCategories();
+    categories = await listPublishedCategoriesWithStartingPrice();
   } catch (error) {
     console.error("Failed to load categories", error);
   }
@@ -35,42 +38,49 @@ export default async function Catalogue() {
           </p>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4 lg:gap-6">
-            {categories.map((category, index) => (
-              <Reveal
-                key={category.id}
-                as="article"
-                delay={Math.min(index * 80, 280)}
-                className="group flex min-w-0 flex-col overflow-hidden"
-              >
-                <Link
-                  href={`/catalogue?category=${category.slug}`}
-                  className="relative aspect-[4/3] overflow-hidden bg-brown/5"
+            {categories.map((category, index) => {
+              const starting = formatINR(category.starting_price);
+
+              return (
+                <Reveal
+                  key={category.id}
+                  as="article"
+                  delay={Math.min(index * 80, 280)}
+                  className="group flex min-w-0 flex-col overflow-hidden"
                 >
-                  <SafeImage
-                    src={category.image_url}
-                    alt={category.image_alt || category.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                </Link>
-                <div className="flex flex-1 flex-col bg-[#ead7d1] px-4 py-4 sm:px-5 sm:py-5">
-                  <h3 className="mb-2 font-serif text-xl font-medium text-brown sm:text-2xl">
-                    {category.title}
-                  </h3>
-                  <p className="mb-4 flex-1 font-sans text-[12px] leading-relaxed text-brown-muted sm:text-[13px]">
-                    {category.features}
-                  </p>
                   <Link
                     href={`/catalogue?category=${category.slug}`}
-                    className="inline-flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-gold transition-opacity hover:opacity-70 sm:text-xs"
+                    className="relative aspect-[4/3] overflow-hidden bg-brown/5"
                   >
-                    Explore
-                    <span aria-hidden="true">→</span>
+                    <SafeImage
+                      src={category.image_url}
+                      alt={category.image_alt || category.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
                   </Link>
-                </div>
-              </Reveal>
-            ))}
+                  <div className="flex flex-1 flex-col bg-[#ead7d1] px-4 py-4 sm:px-5 sm:py-5">
+                    <h3 className="mb-2 font-serif text-xl font-medium text-brown sm:text-2xl">
+                      {category.title}
+                    </h3>
+                    <p className="mb-3 font-sans text-[12px] font-medium uppercase tracking-[0.16em] text-gold sm:text-[13px]">
+                      {starting ? `From ${starting}` : "Inquire for pricing"}
+                    </p>
+                    <p className="mb-4 flex-1 font-sans text-[12px] leading-relaxed text-brown-muted sm:text-[13px]">
+                      {category.features}
+                    </p>
+                    <Link
+                      href={`/catalogue?category=${category.slug}`}
+                      className="inline-flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-gold transition-opacity hover:opacity-70 sm:text-xs"
+                    >
+                      Explore
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
         )}
       </div>
