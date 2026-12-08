@@ -14,9 +14,9 @@ import {
 
 const links = [
   { href: "/admin", label: "Dashboard", icon: GridIcon, exact: true },
-  { href: "/admin/categories", label: "Categories", icon: LayersIcon },
-  { href: "/admin/products", label: "Products", icon: PackageIcon },
-  { href: "/admin/inquiries", label: "Inquiries", icon: InboxIcon },
+  { href: "/admin/categories", label: "Categories", icon: LayersIcon, exact: false },
+  { href: "/admin/products", label: "Products", icon: PackageIcon, exact: false },
+  { href: "/admin/inquiries", label: "Inquiries", icon: InboxIcon, exact: false },
 ] as const;
 
 export default function AdminNav() {
