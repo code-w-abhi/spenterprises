@@ -56,7 +56,7 @@ const faqSchema = {
       name: "How can I request pricing or a catalogue?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "You can submit an inquiry through the Contact Us form on the website, email lucrative.spe@gmail.com, or call +91-70095-21005. The team typically responds within 24 hours.",
+        text: "You can get a quote on WhatsApp at +91-70095-21005, submit an inquiry through the Contact Us form, email lucrative.spe@gmail.com, or call +91-70095-21005. The team typically responds within 24 hours.",
       },
     },
   ],

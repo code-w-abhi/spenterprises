@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { listPublishedCategoriesWithStartingPrice } from "@/lib/queries/categories";
 import { formatINR } from "@/lib/utils";
+import { ArrowRightIcon } from "./Icons";
 import Reveal from "./Reveal";
 import SafeImage from "./SafeImage";
 
@@ -75,7 +76,7 @@ export default async function Catalogue() {
                       className="inline-flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-gold transition-opacity hover:opacity-70 sm:text-xs"
                     >
                       Explore
-                      <span aria-hidden="true">→</span>
+                      <ArrowRightIcon className="h-3.5 w-3.5" />
                     </Link>
                   </div>
                 </Reveal>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { loginAction } from "@/app/actions/admin";
+import { LockIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "Admin Login",
@@ -19,6 +20,9 @@ export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
   return (
     <main className="flex min-h-full flex-1 items-center justify-center bg-cream px-4 py-16">
       <div className="w-full max-w-md border border-hairline bg-cream p-8 shadow-sm">
+        <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-gold/15 text-gold ring-1 ring-gold/30">
+          <LockIcon className="h-5 w-5" />
+        </div>
         <p className="mb-2 font-sans text-[10px] uppercase tracking-[0.28em] text-brown-muted">
           S.P. Enterprises
         </p>

@@ -3,6 +3,7 @@ import {
   deleteProductAction,
   upsertProductAction,
 } from "@/app/actions/admin";
+import { EditIcon, PlusIcon, TrashIcon } from "@/components/Icons";
 import { listAllCategories } from "@/lib/queries/categories";
 import { getProductById, listAllProducts } from "@/lib/queries/products";
 import SafeImage from "@/components/SafeImage";
@@ -219,8 +220,13 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
 
         <button
           type="submit"
-          className="bg-brown px-5 py-3 font-sans text-xs uppercase tracking-[0.18em] text-cream sm:col-span-2 sm:justify-self-start"
+          className="inline-flex items-center gap-2 bg-brown px-5 py-3 font-sans text-xs uppercase tracking-[0.18em] text-cream sm:col-span-2 sm:justify-self-start"
         >
+          {editing ? (
+            <EditIcon className="h-3.5 w-3.5" />
+          ) : (
+            <PlusIcon className="h-3.5 w-3.5" />
+          )}
           {editing ? "Update product" : "Create product"}
         </button>
       </form>
@@ -264,16 +270,18 @@ export default async function AdminProductsPage({ searchParams }: PageProps) {
                   <div className="flex items-center gap-3">
                     <Link
                       href={`/admin/products?edit=${product.id}`}
-                      className="text-[11px] uppercase tracking-[0.14em] text-gold"
+                      className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.14em] text-gold"
                     >
+                      <EditIcon className="h-3.5 w-3.5" />
                       Edit
                     </Link>
                     <form action={deleteProductAction}>
                       <input type="hidden" name="id" value={product.id} />
                       <button
                         type="submit"
-                        className="text-[11px] uppercase tracking-[0.14em] text-red-700"
+                        className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.14em] text-red-700"
                       >
+                        <TrashIcon className="h-3.5 w-3.5" />
                         Delete
                       </button>
                     </form>

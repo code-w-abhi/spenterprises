@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { CloseIcon, MenuIcon, WhatsAppIcon } from "./Icons";
+import { siteConfig } from "@/lib/seo";
 
 type HeaderProps = {
   variant?: "overlay" | "solid";
@@ -57,12 +59,15 @@ export default function Header({ variant = "overlay" }: HeaderProps) {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/#contact"
-            className="bg-brown px-5 py-2.5 font-sans text-xs font-medium uppercase tracking-[0.22em] text-cream transition-opacity hover:opacity-85"
+          <a
+            href={siteConfig.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-[#25D366] px-5 py-2.5 font-sans text-xs font-medium uppercase tracking-[0.18em] text-white shadow-sm shadow-black/15 transition-all hover:brightness-110"
           >
-            Inquire
-          </Link>
+            <WhatsAppIcon className="h-3.5 w-3.5" />
+            Get a Quote
+          </a>
         </nav>
 
         <button
@@ -70,20 +75,13 @@ export default function Header({ variant = "overlay" }: HeaderProps) {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 shrink-0 items-center justify-center lg:hidden"
+          className="flex h-10 w-10 shrink-0 items-center justify-center text-brown lg:hidden"
         >
-          <span className="sr-only">Menu</span>
-          <div className="flex w-5 flex-col gap-1.5">
-            <span
-              className={`h-px w-full bg-brown transition-transform ${open ? "translate-y-[3.5px] rotate-45" : ""}`}
-            />
-            <span
-              className={`h-px w-full bg-brown transition-opacity ${open ? "opacity-0" : ""}`}
-            />
-            <span
-              className={`h-px w-full bg-brown transition-transform ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`}
-            />
-          </div>
+          {open ? (
+            <CloseIcon className="h-5 w-5" />
+          ) : (
+            <MenuIcon className="h-5 w-5" />
+          )}
         </button>
       </div>
 
@@ -100,13 +98,16 @@ export default function Header({ variant = "overlay" }: HeaderProps) {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/#contact"
+            <a
+              href={siteConfig.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="mt-1 inline-block bg-brown px-5 py-3 text-center font-sans text-xs font-medium uppercase tracking-[0.22em] text-cream"
+              className="mt-1 inline-flex items-center justify-center gap-2 bg-[#25D366] px-5 py-3 text-center font-sans text-xs font-medium uppercase tracking-[0.18em] text-white"
             >
-              Inquire
-            </Link>
+              <WhatsAppIcon className="h-3.5 w-3.5" />
+              Get a Quote on WhatsApp
+            </a>
           </nav>
         </div>
       )}

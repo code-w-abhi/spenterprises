@@ -2,6 +2,19 @@
 
 import { useActionState } from "react";
 import Reveal from "./Reveal";
+import {
+  contactBrand,
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  LocationIcon,
+  MailIcon,
+  PhoneIcon,
+  SendIcon,
+  socialBrand,
+  WhatsAppIcon,
+} from "./Icons";
+import { WhatsAppQuoteButton } from "./WhatsAppQuote";
 import { submitInquiry, type ContactState } from "@/app/actions/contact";
 import { siteConfig } from "@/lib/seo";
 
@@ -10,140 +23,11 @@ const CONTACT_PHONE = "+91-70095 21005";
 const ADDRESS =
   "B-32/2, Banda Bahadur Nagar, Street No 8, Bahadurke Road, Ludhiana 141008";
 
-function PhoneIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="mt-0.5 h-4 w-4 shrink-0 text-gold"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372a1.125 1.125 0 0 0-.852-1.091l-4.423-1.106a1.125 1.125 0 0 0-1.173.417l-.97 1.293a1.125 1.125 0 0 1-1.21.38 12.035 12.035 0 0 1-7.143-7.143 1.125 1.125 0 0 1 .38-1.21l1.293-.97a1.125 1.125 0 0 0 .417-1.173L6.963 3.102A1.125 1.125 0 0 0 5.872 2.25H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"
-      />
-    </svg>
-  );
-}
+const contactLinkClass =
+  "inline-flex max-w-full items-center gap-3 transition-all";
 
-function MailIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="mt-0.5 h-4 w-4 shrink-0 text-gold"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
-      />
-    </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="mt-0.5 h-4 w-4 shrink-0 text-gold"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M7 3.75h10A3.25 3.25 0 0 1 20.25 7v10A3.25 3.25 0 0 1 17 20.25H7A3.25 3.25 0 0 1 3.75 17V7A3.25 3.25 0 0 1 7 3.75Z"
-      />
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M12 16.1a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2Z"
-      />
-      <circle cx="17.1" cy="6.9" r="0.7" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function LinkedInIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="mt-0.5 h-4 w-4 shrink-0 text-gold"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M6.75 3.75h10.5A3 3 0 0 1 20.25 6.75v10.5a3 3 0 0 1-3 3H6.75a3 3 0 0 1-3-3V6.75a3 3 0 0 1 3-3Z"
-      />
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M8.25 10.5V16.5M8.25 7.875h.008v.008H8.25V7.875ZM11.25 16.5v-3.75a1.5 1.5 0 0 1 3 0V16.5"
-      />
-    </svg>
-  );
-}
-
-function FacebookIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="mt-0.5 h-4 w-4 shrink-0 text-gold"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M12 20.25v-8.25m0 0V8.25A2.25 2.25 0 0 1 14.25 6h1.5M12 12h3.75"
-      />
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M6.75 3.75h10.5A3 3 0 0 1 20.25 6.75v10.5a3 3 0 0 1-3 3H6.75a3 3 0 0 1-3-3V6.75a3 3 0 0 1 3-3Z"
-      />
-    </svg>
-  );
-}
-
-function LocationIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="mt-0.5 h-4 w-4 shrink-0 text-gold"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
-      />
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
-      />
-    </svg>
-  );
-}
+const contactIconClass =
+  "flex h-9 w-9 shrink-0 items-center justify-center rounded-full";
 
 const fieldClass =
   "w-full border-b border-white/20 bg-transparent py-2.5 font-sans text-sm text-white outline-none transition-colors placeholder:text-white/35 focus:border-gold";
@@ -250,13 +134,17 @@ export default function Contact() {
                 />
               </label>
 
-              <button
-                type="submit"
-                disabled={pending}
-                className="mt-1 w-full bg-gold px-7 py-4 font-sans text-xs font-medium uppercase tracking-[0.22em] text-white transition-opacity hover:opacity-90 disabled:opacity-60 sm:mt-2 sm:w-auto sm:self-start"
-              >
-                {pending ? "Sending..." : "Send Inquiry"}
-              </button>
+              <div className="mt-1 flex w-full flex-col gap-3 sm:mt-2 sm:w-auto sm:flex-row sm:items-center">
+                <button
+                  type="submit"
+                  disabled={pending}
+                  className="inline-flex w-full items-center justify-center gap-2 bg-gold px-7 py-4 font-sans text-xs font-medium uppercase tracking-[0.22em] text-white transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto"
+                >
+                  <SendIcon className="h-3.5 w-3.5" />
+                  {pending ? "Sending..." : "Send Inquiry"}
+                </button>
+                <WhatsAppQuoteButton className="w-full sm:w-auto" />
+              </div>
 
               {state.ok && (
                 <p className="font-sans text-xs text-white/60">
@@ -296,18 +184,41 @@ export default function Contact() {
             <Reveal as="li" delay={280}>
               <a
                 href={`tel:${CONTACT_PHONE.replace(/[\s-]/g, "")}`}
-                className="inline-flex max-w-full items-start gap-3 transition-opacity hover:opacity-80"
+                className={`${contactLinkClass} ${contactBrand.phone.hoverClassName}`}
               >
-                <PhoneIcon />
+                <span
+                  className={`${contactIconClass} ${contactBrand.phone.className}`}
+                >
+                  <PhoneIcon className="h-4 w-4" />
+                </span>
                 <span className="break-words">{CONTACT_PHONE}</span>
+              </a>
+            </Reveal>
+            <Reveal as="li" delay={310}>
+              <a
+                href={siteConfig.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${contactLinkClass} ${socialBrand.whatsapp.hoverClassName}`}
+              >
+                <span
+                  className={`${contactIconClass} ${socialBrand.whatsapp.className}`}
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                </span>
+                <span className="break-words">Get a Quote on WhatsApp</span>
               </a>
             </Reveal>
             <Reveal as="li" delay={340}>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex max-w-full items-start gap-3 transition-opacity hover:opacity-80"
+                className={`${contactLinkClass} ${contactBrand.mail.hoverClassName}`}
               >
-                <MailIcon />
+                <span
+                  className={`${contactIconClass} ${contactBrand.mail.className}`}
+                >
+                  <MailIcon className="h-4 w-4" />
+                </span>
                 <span className="break-all">{CONTACT_EMAIL}</span>
               </a>
             </Reveal>
@@ -316,9 +227,13 @@ export default function Contact() {
                 href={siteConfig.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex max-w-full items-start gap-3 transition-opacity hover:opacity-80"
+                className={`${contactLinkClass} ${socialBrand.instagram.hoverClassName}`}
               >
-                <InstagramIcon />
+                <span
+                  className={`${contactIconClass} ${socialBrand.instagram.className}`}
+                >
+                  <InstagramIcon className="h-4 w-4" />
+                </span>
                 <span className="break-words">{siteConfig.instagramHandle}</span>
               </a>
             </Reveal>
@@ -327,9 +242,13 @@ export default function Contact() {
                 href={siteConfig.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex max-w-full items-start gap-3 transition-opacity hover:opacity-80"
+                className={`${contactLinkClass} ${socialBrand.linkedin.hoverClassName}`}
               >
-                <LinkedInIcon />
+                <span
+                  className={`${contactIconClass} ${socialBrand.linkedin.className}`}
+                >
+                  <LinkedInIcon className="h-4 w-4" />
+                </span>
                 <span className="break-words">LinkedIn</span>
               </a>
             </Reveal>
@@ -338,18 +257,26 @@ export default function Contact() {
                 href={siteConfig.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex max-w-full items-start gap-3 transition-opacity hover:opacity-80"
+                className={`${contactLinkClass} ${socialBrand.facebook.hoverClassName}`}
               >
-                <FacebookIcon />
+                <span
+                  className={`${contactIconClass} ${socialBrand.facebook.className}`}
+                >
+                  <FacebookIcon className="h-4 w-4" />
+                </span>
                 <span className="break-words">Facebook</span>
               </a>
             </Reveal>
             <Reveal
               as="li"
               delay={490}
-              className="inline-flex max-w-full items-start gap-3"
+              className={`${contactLinkClass} ${contactBrand.location.hoverClassName}`}
             >
-              <LocationIcon />
+              <span
+                className={`${contactIconClass} ${contactBrand.location.className}`}
+              >
+                <LocationIcon className="h-4 w-4" />
+              </span>
               <span className="max-w-xs break-words leading-relaxed">
                 {ADDRESS}
               </span>

@@ -12,6 +12,11 @@ export const siteConfig = {
   email: "lucrative.spe@gmail.com",
   phone: "+91-70095-21005",
   phoneHref: "+917009521005",
+  whatsapp:
+    "https://wa.me/917009521005?text=" +
+    encodeURIComponent(
+      "Hi S.P. Enterprises, I'd like to get a quote for branding / packaging.",
+    ),
   instagram: "https://www.instagram.com/spenterprises2002",
   instagramHandle: "@spenterprises2002",
   linkedin: "https://www.linkedin.com/company/s-p-enterprisescompany/",

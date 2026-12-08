@@ -1,30 +1,52 @@
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  socialBrand,
+} from "./Icons";
 import { siteConfig } from "@/lib/seo";
 
 const socialLinks = [
-  { href: siteConfig.instagram, label: "Instagram" },
-  { href: siteConfig.linkedin, label: "LinkedIn" },
-  { href: siteConfig.facebook, label: "Facebook" },
-];
+  {
+    href: siteConfig.instagram,
+    icon: InstagramIcon,
+    brand: socialBrand.instagram,
+  },
+  {
+    href: siteConfig.linkedin,
+    icon: LinkedInIcon,
+    brand: socialBrand.linkedin,
+  },
+  {
+    href: siteConfig.facebook,
+    icon: FacebookIcon,
+    brand: socialBrand.facebook,
+  },
+] as const;
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="bg-[#3d2b1f] px-4 pb-8 pt-2 sm:px-8 lg:px-12">
-      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
+      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
         <p className="font-sans text-[9px] uppercase leading-relaxed tracking-[0.14em] text-white/40 sm:text-[10px] sm:tracking-[0.18em]">
           © {year} S.P. Enterprises · All Rights Reserved
         </p>
-        <nav aria-label="Social media" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          {socialLinks.map((link) => (
+        <nav
+          aria-label="Social media"
+          className="flex flex-wrap items-center gap-3"
+        >
+          {socialLinks.map(({ href, icon: Icon, brand }) => (
             <a
-              key={link.label}
-              href={link.href}
+              key={brand.label}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-sans text-[9px] uppercase leading-relaxed tracking-[0.14em] text-white/40 transition-opacity hover:opacity-70 sm:text-[10px] sm:tracking-[0.18em]"
+              aria-label={brand.label}
+              className={`flex h-10 w-10 items-center justify-center rounded-full transition-all ${brand.className} ${brand.hoverClassName}`}
             >
-              {link.label}
+              <Icon className="h-[18px] w-[18px]" />
             </a>
           ))}
         </nav>

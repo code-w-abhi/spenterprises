@@ -1,6 +1,8 @@
 "use client";
 
+import { WhatsAppIcon } from "./Icons";
 import Reveal from "./Reveal";
+import { siteConfig } from "@/lib/seo";
 
 const stats = [
   {
@@ -61,11 +63,13 @@ export default function About() {
           </Reveal>
           <Reveal delay={320}>
             <a
-              href="#contact"
-              className="mt-8 inline-flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-gold transition-opacity hover:opacity-70 sm:mt-10 sm:text-xs"
+              href={siteConfig.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#128C7E] transition-opacity hover:opacity-70 sm:mt-10 sm:text-xs"
             >
-              Start a Conversation
-              <span aria-hidden="true">→</span>
+              <WhatsAppIcon className="h-3.5 w-3.5" />
+              Get a Quote on WhatsApp
             </a>
           </Reveal>
         </div>

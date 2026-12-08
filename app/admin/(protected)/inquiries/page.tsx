@@ -3,6 +3,12 @@ import {
   deleteInquiryAction,
   updateInquiryStatusAction,
 } from "@/app/actions/admin";
+import {
+  ArchiveIcon,
+  CheckIcon,
+  InboxIcon,
+  TrashIcon,
+} from "@/components/Icons";
 import { listInquiries } from "@/lib/queries/inquiries";
 import type { InquiryStatus } from "@/lib/db";
 
@@ -90,15 +96,22 @@ export default async function AdminInquiriesPage({ searchParams }: PageProps) {
             </p>
 
             <div className="flex flex-wrap gap-2">
-              {(["new", "read", "archived"] as const).map((status) => (
+              {(
+                [
+                  { status: "new" as const, icon: InboxIcon },
+                  { status: "read" as const, icon: CheckIcon },
+                  { status: "archived" as const, icon: ArchiveIcon },
+                ] as const
+              ).map(({ status, icon: Icon }) => (
                 <form key={status} action={updateInquiryStatusAction}>
                   <input type="hidden" name="id" value={inquiry.id} />
                   <input type="hidden" name="status" value={status} />
                   <button
                     type="submit"
                     disabled={inquiry.status === status}
-                    className="border border-hairline px-3 py-1.5 font-sans text-[10px] uppercase tracking-[0.14em] text-brown disabled:opacity-40"
+                    className="inline-flex items-center gap-1.5 border border-hairline px-3 py-1.5 font-sans text-[10px] uppercase tracking-[0.14em] text-brown disabled:opacity-40"
                   >
+                    <Icon className="h-3.5 w-3.5" />
                     Mark {status}
                   </button>
                 </form>
@@ -107,8 +120,9 @@ export default async function AdminInquiriesPage({ searchParams }: PageProps) {
                 <input type="hidden" name="id" value={inquiry.id} />
                 <button
                   type="submit"
-                  className="border border-red-200 px-3 py-1.5 font-sans text-[10px] uppercase tracking-[0.14em] text-red-700"
+                  className="inline-flex items-center gap-1.5 border border-red-200 px-3 py-1.5 font-sans text-[10px] uppercase tracking-[0.14em] text-red-700"
                 >
+                  <TrashIcon className="h-3.5 w-3.5" />
                   Delete
                 </button>
               </form>

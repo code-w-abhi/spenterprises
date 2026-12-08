@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { absoluteUrl, siteConfig } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import { WhatsAppFloat } from "@/components/WhatsAppQuote";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -158,6 +159,7 @@ export default function RootLayout({
       <body className={`${poppins.className} min-h-full flex flex-col bg-cream text-brown`}>
         <JsonLd data={[organizationSchema, websiteSchema, localBusinessSchema]} />
         {children}
+        <WhatsAppFloat />
       </body>
     </html>
   );

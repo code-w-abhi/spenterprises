@@ -3,6 +3,7 @@ import {
   deleteCategoryAction,
   upsertCategoryAction,
 } from "@/app/actions/admin";
+import { EditIcon, PlusIcon, TrashIcon } from "@/components/Icons";
 import { getCategoryById, listAllCategories } from "@/lib/queries/categories";
 import SafeImage from "@/components/SafeImage";
 
@@ -159,8 +160,13 @@ export default async function AdminCategoriesPage({ searchParams }: PageProps) {
 
         <button
           type="submit"
-          className="bg-brown px-5 py-3 font-sans text-xs uppercase tracking-[0.18em] text-cream sm:col-span-2 sm:justify-self-start"
+          className="inline-flex items-center gap-2 bg-brown px-5 py-3 font-sans text-xs uppercase tracking-[0.18em] text-cream sm:col-span-2 sm:justify-self-start"
         >
+          {editing ? (
+            <EditIcon className="h-3.5 w-3.5" />
+          ) : (
+            <PlusIcon className="h-3.5 w-3.5" />
+          )}
           {editing ? "Update category" : "Create category"}
         </button>
       </form>
@@ -198,16 +204,18 @@ export default async function AdminCategoriesPage({ searchParams }: PageProps) {
                   <div className="flex items-center gap-3">
                     <Link
                       href={`/admin/categories?edit=${category.id}`}
-                      className="uppercase tracking-[0.14em] text-[11px] text-gold"
+                      className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.14em] text-gold"
                     >
+                      <EditIcon className="h-3.5 w-3.5" />
                       Edit
                     </Link>
                     <form action={deleteCategoryAction}>
                       <input type="hidden" name="id" value={category.id} />
                       <button
                         type="submit"
-                        className="uppercase tracking-[0.14em] text-[11px] text-red-700"
+                        className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.14em] text-red-700"
                       >
+                        <TrashIcon className="h-3.5 w-3.5" />
                         Delete
                       </button>
                     </form>

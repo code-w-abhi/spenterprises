@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { formatINR, parsePrice } from "@/lib/utils";
+import { ArrowLeftIcon, WhatsAppIcon } from "./Icons";
 import Reveal from "./Reveal";
 import SafeImage from "./SafeImage";
+import { siteConfig } from "@/lib/seo";
 
 export type CatalogueCategory = {
   id: string;
@@ -74,7 +76,7 @@ export default function FullCatalogue({
             href="/#catalogue"
             className="mb-6 inline-flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-brown-muted transition-opacity hover:opacity-70"
           >
-            <span aria-hidden="true">←</span>
+            <ArrowLeftIcon className="h-3.5 w-3.5" />
             Back to Categories
           </Link>
           <p className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-brown-muted sm:text-xs">
@@ -139,13 +141,15 @@ export default function FullCatalogue({
                 <p className="mb-5 flex-1 font-sans text-sm leading-relaxed text-brown-muted sm:text-[15px]">
                   {item.description}
                 </p>
-                <Link
-                  href="/#contact"
-                  className="inline-flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-brown transition-opacity hover:opacity-70 sm:text-xs"
+                <a
+                  href={siteConfig.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#128C7E] transition-opacity hover:opacity-70 sm:text-xs"
                 >
-                  Quick Inquiry
-                  <span aria-hidden="true">→</span>
-                </Link>
+                  <WhatsAppIcon className="h-3.5 w-3.5" />
+                  Get a Quote on WhatsApp
+                </a>
               </Reveal>
             );
           })}
@@ -154,9 +158,14 @@ export default function FullCatalogue({
         {filtered.length === 0 && (
           <p className="py-16 text-center font-sans text-sm text-brown-muted">
             No items in this category yet.{" "}
-            <Link href="/#contact" className="underline underline-offset-2">
-              Inquire for custom options
-            </Link>
+            <a
+              href={siteConfig.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              Get a quote on WhatsApp
+            </a>
             .
           </p>
         )}
